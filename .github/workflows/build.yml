@@ -9,10 +9,14 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
-      - run: |
+      - name: Accept licenses and install SDK 36
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" || true
+      - name: Build
+        run: |
           chmod +x gradlew
-          ./gradlew :doom:assembleDebug
+          ./gradlew :doom:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: gzdoom-apk
