@@ -1,5 +1,6 @@
 name: Build APK
 on: workflow_dispatch
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -9,18 +10,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Accept licenses and install SDK 36
-        run: |
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" || true
-      - name: Build
-        run: |
-          chmod +x gradlew
-          ./gradlew :doom:assembleDebug --stacktrace
+      - run: chmod +x gradlew
+      - run: ./gradlew :doom:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: gzdoom-apk
+          name: freedoom-apk
           path: doom/build/outputs/apk/debug/*.apk
-
-
-
