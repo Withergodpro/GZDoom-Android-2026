@@ -11,6 +11,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: chmod +x gradlew
+      - run: sed -i '/org.gradle.java.home/d' gradle.properties
       - run: ./gradlew :doom:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
